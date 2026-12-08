@@ -360,20 +360,20 @@
           <div class="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl py-2 px-3 overflow-hidden shadow-xs flex items-center">
             <div class="animate-marquee text-xs font-bold text-amber-800 flex items-center gap-8">
               <span class="flex items-center gap-1.5">
-                <span class="w-4 h-4 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-[10px]">🕒</span>
-                時間皆為預估，冬季山區易有風雪，請依現場交通與公告為主
+                <span class="w-4 h-4 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-[10px]">🚗</span>
+                冬季自駕提醒：海岸與山區風大，請留意路面結冰並備妥台灣駕照＋國際駕照與護照！
               </span>
               <span class="flex items-center gap-1.5">
                 <span>🍊</span>
-                濟州自駕或搭車請注意路面結冰
+                時間皆為預估，請依現場交通與店家營業公告為主
               </span>
               <span class="flex items-center gap-1.5">
-                <span class="w-4 h-4 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-[10px]">🕒</span>
-                時間皆為預估，冬季山區易有風雪，請依現場交通與公告為主
+                <span class="w-4 h-4 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-[10px]">🚗</span>
+                冬季自駕提醒：海岸與山區風大，請留意路面結冰並備妥台灣駕照＋國際駕照與護照！
               </span>
               <span class="flex items-center gap-1.5">
                 <span>🍊</span>
-                濟州自駕或搭車請注意路面結冰
+                時間皆為預估，請依現場交通與店家營業公告為主
               </span>
             </div>
           </div>
@@ -676,9 +676,10 @@
               <select id="modal-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-bold">
                 <option value="spot">🌺 景點</option>
                 <option value="food">🍊 美食</option>
-                <option value="transport">✈️ 交通/航班</option>
+                <option value="drive">🚗 自駕/租還車</option>
+                <option value="transport">✈️ 航班/交通</option>
                 <option value="hotel">🏨 住宿</option>
-                <option value="shop">🛍️ 購物</option>
+                <option value="shop">🛍️ 購物採買</option>
               </select>
             </div>
           </div>
@@ -736,10 +737,10 @@
       // =========================================================================
       // 1. 旅遊行程與靜態資料定義
       // =========================================================================
-      const STORAGE_KEY_ITINERARY = 'jeju_winter_2026_v5';
-      const STORAGE_KEY_SHOPPING = 'jeju_shop_v5';
+      const STORAGE_KEY_ITINERARY = 'jeju_trip_itinerary_v4_selfdrive';
+      const STORAGE_KEY_SHOPPING = 'jeju_shop_v4_selfdrive';
       const STORAGE_KEY_EXPENSES = 'jeju_exp_v5';
-      const STORAGE_KEY_PACKING = 'jeju_pack_v5';
+      const STORAGE_KEY_PACKING = 'jeju_pack_v4_selfdrive';
       const STORAGE_KEY_MEMO = 'jeju_memo_v5';
       const STORAGE_KEY_RATE = 'jeju_rate_v5';
       const STORAGE_KEY_BANNER = 'jeju_custom_banner_v5';
@@ -749,16 +750,16 @@
           day: 1,
           date: "12/20",
           weekday: "週日",
-          subtitle: "DAY 1 • 抵達濟州與蓮洞黑豬肉",
+          subtitle: "DAY 1 • 抵達濟州取車與蓮洞烤腸",
           weather: {
-            location: "濟州市",
+            location: "濟州市・蓮洞",
             temp: 4,
             high: 7,
             low: 1,
-            feels: "體感 0°C • 風速微強",
+            feels: "體感 0°C • 海風微強",
             desc: "晴時多雲",
             type: "partly-cloudy",
-            tip: "🧥 傍晚抵達濟州海風較涼，建議備好防風羽絨外套與圍巾。",
+            tip: "🚗 晚間取車後開往蓮洞約 10 分鐘，夜間請留意市區速限與行人。",
             hourly: [
               { time: "15:00", icon: "☀️", temp: "6°", rain: "10%" },
               { time: "18:00", icon: "⛅", temp: "4°", rain: "15%" },
@@ -771,28 +772,28 @@
               id: "d1-1",
               type: "transport",
               time: "16:00",
-              title: "航班 IT670 KHH → CJU",
-              subtitle: "起飛 16:00 / 抵達 19:30（台灣虎航）",
-              note: "建議於 13:30 抵達高雄小港機場辦理報到與行李托運（托運 20kg / 手提 10kg）。",
+              title: "去程航班 IT670 KHH → CJU",
+              subtitle: "16:00 高雄起飛 / 19:30 抵達濟州機場（台灣虎航）",
+              note: "建議 13:30 抵達高雄小港機場辦理報到與行李托運（托運 20kg / 手提 10kg）。",
               mapQuery: "Jeju International Airport"
             },
             {
               id: "d1-2",
-              type: "hotel",
-              time: "20:30",
-              title: "入住 JeJu Golf Hotel",
-              subtitle: "濟州高爾夫飯店（蓮洞商圈）",
-              note: "從濟州機場搭計程車約 10 分鐘（車資約 ₩7,000–₩8,500）。辦理入住並寄放行李，飯店支援自助報到。",
+              type: "drive",
+              time: "19:30",
+              title: "抵達濟州機場 (CJU) → 取車前往蓮洞飯店 Check-in",
+              subtitle: "辦理租車取車手續 • 入住 JeJu Golf Hotel",
+              note: "機場至蓮洞車程約 10 分鐘。取車時先檢查車身外觀並設定好導航，抵達 JeJu Golf Hotel 辦理入住。",
               mapQuery: "제주특별자치도 제주시 과원북4길 97"
             },
             {
               id: "d1-3",
               type: "food",
-              time: "21:15",
-              title: "蓮洞黑豬肉一條街晚餐",
-              subtitle: "Yeondong Black Pork Street • 炭烤黑豬五花",
-              note: "從飯店步行約 8 分鐘即達蓮洞商圈，點一份厚切黑豬肉配漢拏山燒酒，入座可用實用韓文卡說「2位沒有預約」。",
-              mapQuery: "제주 연동 흑돼지거리"
+              time: "21:00",
+              title: "【晚餐】濟州市區／蓮洞 烤腸",
+              subtitle: "推薦蓮洞商圈或老衡洞周邊烤腸店（如 성산곱창 或 곱창이야기）",
+              note: "營業至深夜，非常適合第一晚落地取車後直奔享用熱騰騰的炭烤牛腸／豬腸！",
+              mapQuery: "제주 연동 곱창"
             }
           ]
         },
@@ -800,59 +801,68 @@
           day: 2,
           date: "12/21",
           weekday: "週一",
-          subtitle: "DAY 2 • 冬日山茶花海與涯月海景",
+          subtitle: "DAY 2 • 七星街棉被・東門市場與西線兜風",
           weather: {
-            location: "西歸浦・山茶花之丘",
+            location: "西線海岸・涯月邑",
             temp: 6,
             high: 9,
             low: 2,
-            feels: "體感 3°C • 暖陽微風",
+            feels: "體感 3°C • 晴朗微風",
             desc: "晴朗微風",
             type: "sunny-wind",
-            tip: "🌺 12月下旬正是濟州山茶花盛開季，白天有陽光時非常適合拍照！",
+            tip: "🌊 海女博物館週一休館，今日沿西線涯月海岸公路看海喝咖啡最順暢！",
             hourly: [
               { time: "09:00", icon: "☀️", temp: "4°", rain: "0%" },
               { time: "12:00", icon: "☀️", temp: "8°", rain: "5%" },
               { time: "15:00", icon: "🌤️", temp: "7°", rain: "10%" },
-              { time: "18:00", icon: "🌙", temp: "3°", rain: "10%" }
+              { time: "19:00", icon: "🌙", temp: "3°", rain: "10%" }
             ]
           },
           items: [
             {
               id: "d2-1",
-              type: "spot",
-              time: "10:00",
-              title: "山茶花之丘 (Camellia Hill)",
-              subtitle: "카멜리아힐 • 冬季盛開紅山茶花秘境",
-              note: "冬日濟州必訪！滿園紅粉色山茶花與白色雪景交織，園區內設有多處玻璃溫室與可愛拍照造景。",
-              mapQuery: "카멜리아힐"
+              type: "food",
+              time: "08:30",
+              title: "【早餐】宇進解酒湯 (우진해장국)",
+              subtitle: "濟州市區超人氣排隊早餐 • 招牌蕨菜解酒湯",
+              note: "週一僅本館營業（06:00–22:00），建議 8 點半前到避開尖峰；必點招牌蕨菜解酒湯與綠豆煎餅。",
+              mapQuery: "우진해장국"
             },
             {
               id: "d2-2",
-              type: "food",
-              time: "13:00",
-              title: "Osulloc 綠茶博物館 & Innisfree",
-              subtitle: "오설록 티뮤지엄 • 抹茶生乳捲與濟州橘子甜點",
-              note: "推薦品嚐濃郁抹茶霜淇淋、漢拏峰橘子氣泡飲，並可順道選購濟州限定綠茶抹醬伴手禮。",
-              mapQuery: "오설록 티뮤지엄"
+              type: "shop",
+              time: "10:30",
+              title: "【購物】七星街買棉被 + 東門市場買草莓",
+              subtitle: "七星路商店街 & 東門傳統市場（兩處步行相通）",
+              note: "先至七星街挑棉被（可請店家直接真空壓縮方便塞行李箱），再到東門市場買冬季當季草莓、橘子與點心。",
+              mapQuery: "제주 동문재래시장"
             },
             {
               id: "d2-3",
-              type: "spot",
-              time: "15:30",
-              title: "涯月邑海景咖啡街",
-              subtitle: "애월카페거리 • 湛藍果凍海與玄武岩海岸",
-              note: "沿著涯月海岸道路散步，找間面向大海的落地窗咖啡廳享受下午茶與冬日夕陽。",
-              mapQuery: "애월카페거리"
+              type: "food",
+              time: "13:00",
+              title: "【午餐】海鮮鍋 或 鮑魚粥",
+              subtitle: "推薦 명진전복 明珍鮑魚 或 놀맨 海鮮拉麵／海鮮鍋",
+              note: "可於東門市場周邊或往涯月／翰林海岸線移動時順路享用鮮甜海味。",
+              mapQuery: "애월 놀맨"
             },
             {
               id: "d2-4",
-              type: "food",
-              time: "18:30",
-              title: "東門傳統市場夜市",
-              subtitle: "동문재래시장 • 橘子麻糬、黑豬肉捲與海鮮",
-              note: "濟州最大傳統市場！必吃現烤黑豬肉五花肉捲、鮑魚飯捲與酸甜漢拏峰橘子麻糬。",
-              mapQuery: "제주 동문재래시장"
+              type: "spot",
+              time: "15:00",
+              title: "【景點】西線海岸線兜風（涯月咖啡街 / 挟才海水浴場）",
+              subtitle: "沿著涯月海岸公路看果凍海、喝海景咖啡",
+              note: "海女博物館週一休館，故週一排西線最順！冬季陽光灑在湛藍海面與白色沙灘上非常療癒。",
+              mapQuery: "애월카페거리"
+            },
+            {
+              id: "d2-5",
+              type: "shop",
+              time: "19:30",
+              title: "【採買】樂天超市 濟州店 (Lotte Mart)",
+              subtitle: "位於老衡洞（離蓮洞飯店約 5 分鐘車程）",
+              note: "營業至 23:00；可在此一次補齊韓國零食、海苔、伴手禮並直接辦理現場退稅。",
+              mapQuery: "롯데마트 제주점"
             }
           ]
         },
@@ -860,59 +870,68 @@
           day: 3,
           date: "12/22",
           weekday: "週二",
-          subtitle: "DAY 3 • 漢拏山雪景與城山日出峰",
+          subtitle: "DAY 3 • 海女博物館・東線海鮮鍋與月汀里",
           weather: {
-            location: "漢拏山・城山日出峰",
-            temp: -1,
-            high: 2,
-            low: -4,
-            feels: "體感 -6°C • 山區降雪",
-            desc: "陣雪紛飛",
-            type: "snow",
-            tip: "❄️ 漢拏山區氣溫低於零度，務必穿戴防滑鞋、毛帽與手套，注意路面結冰。",
+            location: "東線海岸・舊左／城山",
+            temp: 5,
+            high: 8,
+            low: 1,
+            feels: "體感 1°C • 海風清爽",
+            desc: "多雲時晴",
+            type: "partly-cloudy",
+            tip: "🏛️ 海女博物館館內溫暖舒適，非常適合冬季參觀；下午月汀里海邊風大記得戴毛帽。",
             hourly: [
-              { time: "09:00", icon: "🌨️", temp: "-2°", rain: "60%" },
-              { time: "12:00", icon: "❄️", temp: "1°", rain: "50%" },
-              { time: "15:00", icon: "🌥️", temp: "0°", rain: "30%" },
-              { time: "18:00", icon: "🌙", temp: "-3°", rain: "20%" }
+              { time: "09:00", icon: "⛅", temp: "3°", rain: "10%" },
+              { time: "12:00", icon: "☀️", temp: "7°", rain: "10%" },
+              { time: "15:00", icon: "🌤️", temp: "6°", rain: "15%" },
+              { time: "18:30", icon: "🌙", temp: "2°", rain: "10%" }
             ]
           },
           items: [
             {
               id: "d3-1",
-              type: "spot",
-              time: "09:30",
-              title: "漢拏山御乘生岳雪景步道",
-              subtitle: "어승생악 • 輕鬆賞雪的入門級夢幻雪林",
-              note: "單程約 30–40 分鐘即可登頂眺望漢拏山白雪主峰，冬季銀白樹掛宛如童話世界（建議穿防滑鞋）。",
-              mapQuery: "한라산 어승생악"
+              type: "food",
+              time: "09:00",
+              title: "【早餐】鮑魚粥（舊左邑一帶鮑魚專賣店）",
+              subtitle: "或 12/21 吃海鮮鍋、今日享用熱騰騰鮑魚粥",
+              note: "往東線出發，沿途享用濃郁鮮甜的濟州綠鮑魚粥暖胃開啟一天。",
+              mapQuery: "명진전복"
             },
             {
               id: "d3-2",
               type: "spot",
-              time: "13:30",
-              title: "城山日出峰 (Seongsan Ilchulbong)",
-              subtitle: "성산일출봉 • 世界自然遺產火山口",
-              note: "可選擇走免費的左側海岸步道欣賞黑沙灘與海女表演，或購票登頂俯瞰壯闊的太平洋冬季海景。",
-              mapQuery: "성산일출봉"
+              time: "10:30",
+              title: "【景點】海女博物館 (해녀박물관)",
+              subtitle: "舊左邑細花里 • 探索濟州海女文化",
+              note: "09:00 開館（週二正常營業），設有免費停車場；館內溫暖舒適，非常適合冬季參觀。",
+              mapQuery: "해녀박물관"
             },
             {
               id: "d3-3",
-              type: "spot",
-              time: "15:30",
-              title: "涉地可支海岸燈塔",
-              subtitle: "섭지코지 • 白色燈塔與安藤忠雄建築",
-              note: "距離城山日出峰車程僅 10 分鐘，冬季海風吹拂下的草原與紅色火山岩海岸線極具浪漫氛圍。",
-              mapQuery: "섭지코지"
+              type: "food",
+              time: "12:30",
+              title: "【午餐】東線海鮮鍋 (해물탕)",
+              subtitle: "推薦 성산일출봉해물탕 或 해녀잠수촌",
+              note: "城山或細花海邊的人氣海鮮鍋餐廳，滿滿整鍋活鮑魚、螃蟹與鮮美貝類！",
+              mapQuery: "성산일출봉해물탕"
             },
             {
               id: "d3-4",
+              type: "spot",
+              time: "14:30",
+              title: "【景點】月汀里海邊 / 城山日出峰（或涉地可支）",
+              subtitle: "沿東北部海岸線輕鬆自駕看海景與風車",
+              note: "月汀里咖啡廳林立，白色沙灘、翡翠色海景與風車非常適合拍照打卡。",
+              mapQuery: "월정리해변"
+            },
+            {
+              id: "d3-5",
               type: "food",
               time: "18:30",
-              title: "濟州香辣燉白帶魚鍋晚餐",
-              subtitle: "제주 갈치조림 • 整尾銀白帶魚與鮑魚海鮮鍋",
-              note: "冬季濟州白帶魚最肥美！暖呼呼的紅燒白帶魚鍋搭配烤青花魚，非常適合寒冷的冬夜。",
-              mapQuery: "제주 갈치조림 맛집"
+              title: "【晚餐】返回濟州市區晚餐 + 最後打包",
+              subtitle: "蓮洞步行街黑豬肉或韓式炸雞 • 回飯店裝箱",
+              note: "晚餐後回 JeJu Golf Hotel 整理戰利品，將真空壓縮棉被與樂天超市零食裝箱。",
+              mapQuery: "제주 연동 흑돼지거리"
             }
           ]
         },
@@ -920,49 +939,40 @@
           day: 4,
           date: "12/23",
           weekday: "週三",
-          subtitle: "DAY 4 • 機場退稅與返台航班",
+          subtitle: "DAY 4 • 飯店退房・還車與 IT675 返台",
           weather: {
-            location: "濟州市・機場",
+            location: "濟州市・濟州機場",
             temp: 5,
             high: 8,
             low: 2,
             feels: "體感 2°C • 多雲時晴",
             desc: "多雲時晴",
             type: "partly-cloudy",
-            tip: "✈️ 建議預留充足時間辦理機場海關退稅與免稅店提貨。",
+            tip: "✈️ 國際線 11:15 起飛，建議 08:00 準時退房出發還車，預留充裕報到與退稅時間。",
             hourly: [
               { time: "08:00", icon: "⛅", temp: "3°", rain: "10%" },
-              { time: "10:00", icon: "🌤️", temp: "5°", rain: "10%" },
-              { time: "12:00", icon: "☀️", temp: "7°", rain: "5%" },
-              { time: "15:00", icon: "☀️", temp: "8°", rain: "5%" }
+              { time: "09:30", icon: "🌤️", temp: "5°", rain: "10%" },
+              { time: "11:15", icon: "☀️", temp: "7°", rain: "5%" },
+              { time: "14:00", icon: "☀️", temp: "8°", rain: "5%" }
             ]
           },
           items: [
             {
               id: "d4-1",
-              type: "hotel",
-              time: "08:30",
-              title: "JeJu Golf Hotel 退房出發",
-              subtitle: "辦理退房並整理伴手禮行李",
-              note: "確認護照、隨身貴重物品與退稅單據皆已備妥，從飯店搭計程車前往濟州國際機場約 10 分鐘。",
-              mapQuery: "제주특별자치도 제주시 과원북4길 97"
-            },
-            {
-              id: "d4-2",
-              type: "shop",
-              time: "09:00",
-              title: "濟州國際機場退稅 & 免稅店提貨",
-              subtitle: "CJU Airport • 國際線航廈 3 樓報到櫃檯",
-              note: "先至自助退稅機掃描護照與退稅單，過安檢後別忘了領取網路免稅店訂購的戰利品。",
+              type: "drive",
+              time: "08:00",
+              title: "JeJu Golf Hotel 退房 → 開車前往租車公司還車",
+              subtitle: "還車後搭乘租車公司接駁車前往濟州國際機場",
+              note: "國際線 11:15 起飛，建議 09:00 前抵達機場辦理報到、托運與海關退稅（記得加滿油還車）。",
               mapQuery: "Jeju International Airport"
             },
             {
-              id: "d4-3",
+              id: "d4-2",
               type: "transport",
               time: "11:15",
-              title: "航班 IT675 CJU → KHH",
-              subtitle: "起飛 11:15 / 抵達 12:35（台灣虎航）",
-              note: "帶著滿滿的橘子伴手禮與冬日回憶平安返抵高雄！",
+              title: "回程航班 IT675 CJU → KHH",
+              subtitle: "11:15 濟州起飛 / 12:35 抵達高雄小港機場（台灣虎航）",
+              note: "帶著真空棉被、草莓橘子戰利品與滿滿冬日回憶平安返抵高雄！",
               mapQuery: "Kaohsiung International Airport"
             }
           ]
@@ -970,32 +980,32 @@
       ];
 
       const GUIDE_ITEMS = [
-        { category: "food", tag: "必吃烤肉", title: "濟州熟成黑豬肉 (흑돼지)", desc: "肉質Q彈無腥味，搭配濟州特產鯷魚醬 (멜젓) 烤至微焦最道地。", query: "제주 흑돼지 맛집" },
-        { category: "food", tag: "暖胃鍋物", title: "香辣燉白帶魚鍋 (갈치조림)", desc: "整尾厚切銀白帶魚搭配白蘿蔔、年糕與鮑魚慢燉，冬日暖胃首選。", query: "제주 갈치조림" },
-        { category: "food", tag: "冬日甜點", title: "漢拏峰橘子麻糬 & 橘子汁", desc: "東門市場必買現包橘子紅豆麻糬，以及石頭爺爺造型瓶裝鮮榨橘子汁。", query: "제주 감귤모찌" },
-        { category: "food", tag: "海味早餐", title: "鮑魚粥 & 海膽海帶湯", desc: "新鮮濟州鮑魚內臟熬煮的綠色鮑魚粥，濃郁鮮甜且不刺激腸胃。", query: "제주 전복죽" },
-        { category: "spot", tag: "冬季限定", title: "山茶花之丘 (카멜리아힐)", desc: "12月至隔年1月為盛開期，紅山茶花瓣鋪滿雪地的景色非常夢幻。", query: "카멜리아힐" },
-        { category: "spot", tag: "絕美雪景", title: "漢拏山 1100高地濕地", desc: "冬季若公路開放，下車即可步行木棧道欣賞壯觀的雪樹與霧淞。", query: "한라산 1100고지" },
-        { category: "spot", tag: "海景咖啡", title: "涯月邑海景咖啡街", desc: "面對清澈見底的果凍海，推薦點一杯濟州橘子拿鐵與花生奶油咖啡。", query: "애월카페거리" }
+        { category: "food", tag: "必吃早餐", title: "宇進解酒湯 (우진해장국)", desc: "週一僅本館營業（06:00–22:00），招牌蕨菜解酒湯濃郁滑順，搭配綠豆煎餅超滿足。", query: "우진해장국" },
+        { category: "food", tag: "深夜烤腸", title: "濟州蓮洞烤腸 (성산곱창 / 곱창이야기)", desc: "營業至深夜，第一晚落地取車後直奔蓮洞商圈吃炭烤牛腸與豬腸最過癮。", query: "제주 연동 곱창" },
+        { category: "food", tag: "東線海味", title: "東線海鮮鍋 (성산일출봉해물탕)", desc: "城山與細花海邊人氣海鮮鍋，整鍋活鮑魚、螃蟹與貝類鮮甜暖胃。", query: "성산일출봉해물탕" },
+        { category: "food", tag: "鮑魚專賣", title: "明珍鮑魚粥 (명진전복)", desc: "舊左邑知名鮑魚料理店，現煮綠鮑魚粥與烤鮑魚石鍋飯深受好評。", query: "명진전복" },
+        { category: "spot", tag: "週二必訪", title: "海女博物館 (해녀박물관)", desc: "09:00 開館（週一休館），設有免費停車場且室內溫暖舒適，冬季參觀首選。", query: "해녀박물관" },
+        { category: "spot", tag: "西線兜風", title: "涯月咖啡街 & 挟才海水浴場", desc: "沿著西線海岸公路自駕看果凍海，找間海景咖啡廳享受冬日午後。", query: "애월카페거리" },
+        { category: "spot", tag: "東線海景", title: "月汀里海邊 (월정리해변)", desc: "東北部海岸線絕美白色沙灘與風車海景，沿路咖啡廳林立超好拍。", query: "월정리해변" }
       ];
 
       const DEFAULT_SHOPPING = [
-        { id: 1, text: "漢拏峰橘子巧克力 & 橘子脆片", done: false },
-        { id: 2, text: "Osulloc 濟州綠茶牛奶抹醬", done: false },
-        { id: 3, text: "濟州石頭爺爺護手霜 / 橘子護唇膏", done: false },
-        { id: 4, text: "濟州蜜柑維他命 C 發泡錠/軟糖", done: false },
-        { id: 5, text: "Olive Young 必買保濕面膜與精華", done: false }
+        { id: 1, text: "七星街韓國四季被／冬被（請店家真空壓縮）", done: false },
+        { id: 2, text: "東門市場冬季新鮮草莓 & 漢拏峰橘子", done: false },
+        { id: 3, text: "樂天超市濟州店：海苔、零食、泡麵（記得退稅）", done: false },
+        { id: 4, text: "漢拏峰橘子巧克力 & 橘子脆片伴手禮", done: false },
+        { id: 5, text: "Osulloc 綠茶抹醬 / Olive Young 保濕面膜", done: false }
       ];
 
       const DEFAULT_PACKING = [
         { id: 1, text: "護照（效期6個月以上）", done: true },
-        { id: 2, text: "韓國網卡 / eSIM", done: true },
-        { id: 3, text: "韓元現金 & 海外回饋信用卡", done: false },
-        { id: 4, text: "防風羽絨外套 / 發熱衣", done: false },
-        { id: 5, text: "毛帽、圍巾、觸控手套", done: false },
-        { id: 6, text: "防滑好走的保暖鞋", done: false },
+        { id: 2, text: "台灣駕照正本 & 國際駕照（自駕必備）", done: true },
+        { id: 3, text: "海外回饋信用卡（租車與退稅用）", done: false },
+        { id: 4, text: "韓國網卡 / eSIM", done: false },
+        { id: 5, text: "防風羽絨外套 / 發熱衣", done: false },
+        { id: 6, text: "毛帽、圍巾、手套（海邊風大）", done: false },
         { id: 7, text: "保濕乳液 / 護唇膏（冬季乾燥）", done: false },
-        { id: 8, text: "韓國雙圓孔轉接頭 & 行動電源", done: false }
+        { id: 8, text: "韓國雙圓孔轉接頭 & 車充線", done: false }
       ];
 
       const DEFAULT_EXPENSES = [
@@ -1337,10 +1347,11 @@
       // =========================================================================
       const TYPE_STYLES = {
         transport: { label: "✈️ 航班/交通", badge: "bg-sky-50 text-sky-700 border-sky-200", bar: "bg-sky-400" },
+        drive: { label: "🚗 自駕/租還車", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", bar: "bg-indigo-400" },
         hotel: { label: "🏨 住宿", badge: "bg-rose-50 text-[#C84B59] border-rose-200", bar: "bg-[#C84B59]" },
         spot: { label: "🌺 景點", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", bar: "bg-emerald-400" },
         food: { label: "🍊 美食", badge: "bg-orange-50 text-orange-700 border-orange-200", bar: "bg-[#FF8C42]" },
-        shop: { label: "🛍️ 購物", badge: "bg-purple-50 text-purple-700 border-purple-200", bar: "bg-purple-400" }
+        shop: { label: "🛍️ 購物採買", badge: "bg-purple-50 text-purple-700 border-purple-200", bar: "bg-purple-400" }
       };
 
       function renderItinerary() {
